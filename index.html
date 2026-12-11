@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charan's ASCII Studio — 20 Live Python Projects in Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.4/full/pyodide.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>Charan's ASCII Studio</h1>
+          <p class="subtitle">20 Python Projects · Zero Install</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Filter 20 animations..." autocomplete="off" />
+      </div>
+
+      <div id="projectList" class="project-list"></div>
+
+      <div class="sidebar-footer">
+        <span id="runtimeBadge" class="badge">Booting Python...</span>
+      </div>
+    </aside>
+
+    <main class="stage-area">
+      <header class="topbar">
+        <div class="title-group">
+          <h2 id="currentTitle">Select an animation</h2>
+          <span id="currentMeta" class="meta">Powered by Pyodide (WebAssembly)</span>
+        </div>
+        <div class="controls">
+          <button id="btnPrev" class="btn" disabled title="Previous animation (Left Arrow)">Prev</button>
+          <button id="btnNext" class="btn btn-accent" disabled title="Next animation (Right Arrow)">Next →</button>
+          <button id="btnPause" class="btn" disabled title="Space">Pause</button>
+          <button id="btnRestart" class="btn" disabled title="R">Restart</button>
+          <button id="btnScreenshot" class="btn" disabled title="S">Screenshot</button>
+          <button id="btnSource" class="btn" disabled>View Code</button>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="stageCanvas" width="1080" height="960"></canvas>
+        <div id="overlayStatus" class="overlay-status">
+          <div class="spinner"></div>
+          <p id="statusText">Loading Python runtime (NumPy + Pillow)...</p>
+        </div>
+      </div>
+
+      <footer class="statusbar">
+        <span id="fpsLabel">FPS: --</span>
+        <span class="hint">Shortcuts: <kbd>←</kbd>/<kbd>→</kbd> Prev/Next · <kbd>Space</kbd> Pause · <kbd>R</kbd> Restart · <kbd>S</kbd> Screenshot</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="sourceModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="sourceTitle">source.py</h3>
+        <button id="btnCloseModal" class="btn">Close</button>
+      </div>
+      <pre id="sourceCode" class="source-code"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
